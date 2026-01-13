@@ -1,0 +1,196 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Background */
+body {
+  font-family: 'Roboto', sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #ff9a9d9f, #00000083),
+    url("IMG-20250124-WA0042.jpg") center / cover no-repeat;
+}
+
+/* Heading */
+.h1card {
+  text-align: center;
+  font-size: 40px;
+  font-weight: bold;
+  color: #fff;
+  margin: 40px 0;
+  text-shadow: 0 0 20px rgba(255,255,255,0.7);
+}
+
+/* Layout */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  flex-wrap: wrap;
+  padding: 30px;
+}
+
+/* Base Glass Card */
+.property-card {
+  width: 14em;
+  height: 18em;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(255,255,255,0.35);
+  transition: 0.4s ease;
+}
+
+/* Liquid Glass Effect */
+.liquid::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255,255,255,0.6),
+    transparent 60%
+  );
+  animation: liquidMove 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes liquidMove {
+  0% { transform: rotate(0deg) translate(0); }
+  100% { transform: rotate(360deg) translate(0); }
+}
+
+/* Hover motion */
+.property-card:hover {
+  transform: translateY(-12px) scale(1.03);
+}
+
+/* Neon glow */
+.neon-pink:hover {
+  box-shadow: 0 0 25px #ff4ecd, 0 0 55px #ff4ecd;
+}
+.neon-blue:hover {
+  box-shadow: 0 0 25px #4dc9ff, 0 0 55px #4dc9ff;
+}
+.neon-purple:hover {
+  box-shadow: 0 0 25px #a855f7, 0 0 55px #a855f7;
+}
+
+/* Image */
+.property-image {
+  height: 6em;
+  background-size: cover;
+  background-position: center;
+  transition: 0.4s ease;
+}
+
+.img1 { background-image: url("1707975842299.jpg"); }
+.img2 { background-image: url("572601052_18042004373693348_6910756116782609344_n.jpg"); }
+.img3 { background-image: url("Screenshot_13-1-2026_13830_www.instagram.com.jpeg"); }
+
+/* Description */
+.property-description {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 12em;
+  padding: 1em;
+  text-align: center;
+
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(10px);
+  transition: 0.4s ease;
+}
+
+.property-description h5 {
+  color: #111;
+  margin-bottom: 8px;
+}
+
+.property-description p {
+  font-size: 0.9rem;
+  color: #222;
+}
+
+/* Expand hover */
+.property-card:hover .property-image {
+  height: 18em;
+  filter: brightness(70%);
+}
+
+.property-card:hover .property-description {
+  height: 0;
+  padding: 0;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .center {
+    flex-direction: column;
+  }
+}
+/* Ripple container */
+.property-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ripple circle */
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.6),
+    rgba(255,255,255,0.2),
+    transparent
+  );
+  transform: scale(0);
+  animation: ripple 0.8s ease-out;
+  pointer-events: none;
+}
+
+/* Ripple animation */
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+/* Ripple effect on click */
+.heading {
+  cursor: pointer;
+  color: #f7f7f7;
+  font-family: cursive;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 36px;
+  text-shadow: 0 0 10px #fff6f7;
+}
+.heading:active .ripple-effect {
+  animation: ripple 0.8s ease-out;
+}
+.card.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.card {
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 20px;
+}
+.card:hover {
+  box-shadow: 0 12px 48px 0 rgba(31, 38, 135, 0.5);
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trioss</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1 class="h1card">𝙏𝙧𝙞𝙤𝙨𝙨 🎀</h1>
+
+  <div class="center">
+
+    <div class="property-card neon-pink liquid">
+      <div class="property-image img1"></div>
+      <div class="property-description">
+        <h5>𝙃𝙖𝙧𝙞 ✨</h5>
+        <p>𝙏𝙝𝙞𝙣𝙠 𝙗𝙚𝙛𝙤𝙧𝙚 𝙮𝙤𝙪 𝙡𝙚𝙖𝙥 👾</p>
+      </div>
+    </div>
+
+    <div class="property-card neon-blue liquid">
+      <div class="property-image img2"></div>
+      <div class="property-description">
+        <h5>𝑯𝑨𝑹𝑬𝑺𝑯 ⚡</h5>
+        <p>𝙄𝙣𝙨𝙥𝙞𝙧𝙚𝙙 𝙗𝙮 𝙩𝙝𝙚 𝙛𝙚𝙖𝙧 𝙤𝙛 𝙗𝙚𝙞𝙣𝙜 𝙖𝙫𝙚𝙧𝙖𝙜𝙚</p>
+      </div>
+    </div>
+
+    <div class="property-card neon-purple liquid">
+      <div class="property-image img3"></div>
+      <div class="property-description">
+        <h5>𝑴𝑨𝑯𝑨𝑹𝑨𝑱𝑨 🤍✨</h5>
+        <p>𝙎𝙤𝙢𝙚 𝙥𝙚𝙤𝙥𝙡𝙚 𝙟𝙪𝙨𝙩 𝙡𝙞𝙠𝙚 𝙖𝙙𝙨, 𝙨𝙠𝙞𝙥 𝙩𝙝𝙚𝙢 ⚠️</p>
+      </div>
+    </div>
+    
+  </div>
+<h1 class="heading" >We’re just three musketeers <br>
+   on a mission to create lifelong memories.</h1>
+
+  <script>
+  document.querySelectorAll('.property-card').forEach(card => {
+    card.addEventListener('click', function (e) {
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple-effect');
+
+      const rect = card.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
+      ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
+
+      card.appendChild(ripple);
+
+      setTimeout(() => {
+        ripple.remove();
+      }, 800);
+    });
+  });
+</script>
+
+</body>
+</html>
